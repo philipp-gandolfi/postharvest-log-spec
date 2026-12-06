@@ -1,0 +1,11 @@
+lot,kind,at,kernel_moisture,hull_moisture,result,destination
+L-101,moisture_sample,2026-08-28T09:00,5.4,11.0,,
+L-101,stockpile,2026-08-28T15:00,,,,
+L-101,monitoring,2026-09-04T09:00,5.6,,,
+L-101,pre_export_check,2026-10-02T10:00,,,pass,
+L-101,shipment,2026-10-10T08:00,,,,EU
+L-102,stockpile,2026-08-30T15:00,,,,
+L-102,monitoring,2026-09-06T09:00,6.8,,,
+L-103,moisture_sample,2026-09-01T09:00,5.1,10.2,,
+L-103,stockpile,2026-09-01T16:00,,,,
+L-103,shipment,2026-10-12T08:00,,,,EU

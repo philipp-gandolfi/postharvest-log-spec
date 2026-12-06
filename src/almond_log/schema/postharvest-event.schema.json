@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/philipp-gandolfi/postharvest-log-spec/schema/postharvest-event.schema.json",
+  "title": "Postharvest event for one almond lot",
+  "description": "Moisture before and after stockpiling, monitoring, the pre-export check and the shipment. Limits for moisture are the handler's own and are not part of the schema.",
+  "type": "object",
+  "required": ["lot", "kind", "at"],
+  "additionalProperties": false,
+  "properties": {
+    "lot": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["moisture_sample", "stockpile", "monitoring", "pre_export_check", "shipment"]},
+    "at": {"type": "string", "format": "date-time"},
+    "kernel_moisture_percent": {"type": "number", "minimum": 0, "maximum": 100},
+    "hull_moisture_percent": {"type": "number", "minimum": 0, "maximum": 100},
+    "result": {"enum": ["pass", "fail"]},
+    "laboratory": {"type": "string"},
+    "destination": {"type": "string", "description": "Market, e.g. EU"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "moisture_sample"}}},
+      "then": {"required": ["kernel_moisture_percent"]}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "pre_export_check"}}},
+      "then": {"required": ["result"]}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "shipment"}}},
+      "then": {"required": ["destination"]}
+    }
+  ]
+}
